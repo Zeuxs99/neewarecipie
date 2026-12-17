@@ -11,7 +11,7 @@ class MealApi {
   Future<dynamic> _get(String endpoint) async {
     final response = await _client
         .get(Uri.parse('$_base/$endpoint'))
-        .timeout(const Duration(seconds: 20));
+        .timeout(const Duration(seconds: 5));
     if (response.statusCode != 200) {
       throw Exception('Recipe service error: ${response.statusCode}');
     }

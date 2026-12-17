@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -76,6 +77,18 @@ void main() {
       await expectLater(
         MealApi(client: client).getCategories(),
         throwsA(isA<Exception>()),
+      );
+    });
+
+    test('times out requests after five seconds', () async {
+      final client = MockClient((_) async {
+        await Future<void>.delayed(const Duration(seconds: 6));
+        return http.Response('{"categories":[]}', 200);
+      });
+
+      await expectLater(
+        MealApi(client: client).getCategories(),
+        throwsA(isA<TimeoutException>()),
       );
     });
   });

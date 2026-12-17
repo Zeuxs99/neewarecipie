@@ -33,8 +33,10 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Could not load a random recipe.')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: const Text('Could not load a random recipe.'),
+          action: SnackBarAction(label: 'Retry', onPressed: openRandom),
+        ));
       }
     }
   }
